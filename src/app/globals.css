@@ -1,0 +1,69 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  @apply bg-bg-0 text-white antialiased;
+}
+
+::selection {
+  background: rgba(34, 211, 238, 0.28);
+}
+
+.container-x {
+  @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
+}
+
+.card {
+  @apply relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-md;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  background: radial-gradient(
+    800px circle at var(--x, 50%) var(--y, 50%),
+    rgba(34, 211, 238, 0.20),
+    rgba(167, 139, 250, 0.10) 25%,
+    rgba(6, 9, 20, 0) 60%
+  );
+  opacity: 0;
+  transition: opacity 200ms ease;
+  pointer-events: none;
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+.text-grad {
+  @apply bg-gradient-to-r from-neon-c via-neon-m to-neon-g bg-[length:200%_200%] bg-clip-text text-transparent;
+  animation: shimmer 10s ease-in-out infinite;
+}
+
+.btn-neon {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl border border-neon-c/40 bg-neon-c/10 px-5 py-3 text-sm font-semibold text-white shadow-glow transition;
+}
+
+.btn-neon:hover {
+  @apply border-neon-c/70 bg-neon-c/15 shadow-glowStrong;
+}
+
+.btn-ghost {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 px-5 py-3 text-sm font-semibold text-white/90 transition;
+}
+
+.btn-ghost:hover {
+  @apply border-white/20 bg-white/10 text-white;
+}
+
